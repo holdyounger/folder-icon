@@ -6,3 +6,5 @@ Thumbs.db
 *.swp
 *.bak
 .pytest_cache/
+.svg_cache/
+scripts/.trend_check
