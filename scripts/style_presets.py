@@ -313,11 +313,41 @@ def render_png(svg_str, size=256):
     return Image.open(BytesIO(png_bytes)).convert("RGBA")
 
 
-def save_ico(svg_str, path):
-    # 注意：Pillow 12.x 下 append_images 方式只会写入最小尺寸，
-    # 必须只传 sizes 让 PIL 从 256px 基图自行缩放（实测 2026-12-18）
-    base = render_png(svg_str, 256)
-    base.save(path, format="ICO", sizes=[(s, s) for s in ICO_SIZES])
+def save_ico(svg_str, path, small_svg=None, mid_svg=None):
+    """PNG-ICO 手工打包器（绕开 Pillow 12 append_images 只写最小尺寸的 bug）。
+    尺寸分层：16/24/32 → small_svg（glyph 占 90%，Folder11 small-variant 实践）；
+    48/64 → mid_svg；128/256 → 原版全出血。未提供时统一用原版缩放。"""
+    import io as _io
+    import struct as _struct
+    layers = {}
+    for s in ICO_SIZES:
+        if s <= 32 and small_svg:
+            layers[s] = render_png(small_svg, s)
+        elif s <= 64 and mid_svg:
+            layers[s] = render_png(mid_svg, s)
+        else:
+            layers[s] = render_png(svg_str, s)
+    blobs = []
+    for s in ICO_SIZES:
+        buf = _io.BytesIO()
+        layers[s].save(buf, format="PNG")
+        blobs.append((s, buf.getvalue()))
+    out = _struct.pack("<HHH", 0, 1, len(blobs))
+    offset = 6 + 16 * len(blobs)
+    for s, data in blobs:
+        out += _struct.pack("<BBBBHHII", s % 256, s % 256, 0, 0, 1, 32,
+                            len(data), offset)
+        offset += len(data)
+    with open(path, "wb") as f:
+        f.write(out + b"".join(d for _, d in blobs))
+
+
+def style_simple(bg, glyph, glyph_ratio=0.9, glyph_color="#FFFFFF", defs=""):
+    """小尺寸优化变体：纯色全出血底 + 超大 glyph（无阴影/基线/描边细节）"""
+    markup, vb = resolve_glyph(glyph)
+    body = (_rect(SQUIRCLE_FULL, bg)
+            + _place(markup, vb, 128, 128, 256 * glyph_ratio, fill=glyph_color))
+    return _svg(body, defs)
 
 
 def make_preview(pngs, labels, path, tile=256, pad=18):
