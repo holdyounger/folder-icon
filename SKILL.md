@@ -150,6 +150,23 @@ python3 scripts/style_presets.py --style all --glyph insignia --palette ac3 --ou
 
 ---
 
+## 方案 D：主题资产直用（theme_assets.py，2026-12-21 新增，推荐）
+
+> 手绘 SVG 的审美上限远低于成熟主题。方案 D 直接复用头部主题的专业设计资产 + 系统化染色（Papirus 27 色同款机制）。
+> 小M 实测选定：MacTahoe 资产 + 分类色染（2026-12-21 Documents 全套落地）。
+
+```bash
+# 单色
+python3 scripts/theme_assets.py --theme mactahoe --color "#E2574C" --out DIR
+# 可选主题: papirus | mactahoe | whitesur | colloid（资产 raw 直链优先，浅克隆兜底）
+```
+
+- 染色机制：自动识别 SVG 内饱和主色（fill 与 stop-color 双载体；灰白黑纸张/阴影保留），同色相做明暗层级
+- 资产坑位（实测 2026-12-21）：jsdelivr 对 Papirus 大包限流；GitHub API 未认证 60/h；三主题源在 src/places/scalable/；Papirus folder.svg 是 symlink（用 folder-blue.svg）；MacTahoe 主色全在渐变 stop-color 里
+- 落地：svg_to_ico() 输出 16-256 七尺寸 PNG-ICO，直接覆盖同名文件即可（desktop.ini 不用动）
+
+---
+
 ## 关键实现细节（通用）
 
 - **desktop.ini 编码**：必须 `encoding='ansi'`，否则 Windows Explorer 无法读取
