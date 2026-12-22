@@ -167,6 +167,21 @@ python3 scripts/theme_assets.py --theme mactahoe --color "#E2574C" --out DIR
 
 ---
 
+## 方案 E：Fluent Emoji 3D 直用（2026-12-22 新增，立体风格首选）
+
+> microsoft/fluentui-emoji 官方 3D 渲染 PNG（透明底、1595 个 emoji），色彩饱满有体积感，
+> 直接当目录图标效果好（小M 2026-12-22 指定）。此前调研盲区：只搜 folder icon theme，
+> emoji/3D 资产族未入视野——调研关键词要覆盖「emoji 3d assets」这一族。
+
+```text
+资产结构: assets/<Emoji 名称>/3D/<snake_case>_3d.png（名称平铺，无 Category 层）
+获取方式: 浅克隆 https://github.com/microsoft/fluentui-emoji.git（--filter=blob:none --sparse 后按需 checkout）
+落地: PNG 直接 LANCZOS 缩放出 7 尺寸全 PNG 层 ICO（该格式在小M 环境实测可正常显示）
+映射示例: 游戏→Video game、文档→Books、终端→Keyboard、云盘→Cloud、证书→Shield、AC3→Crossed swords
+```
+
+---
+
 ## 关键实现细节（通用）
 
 - **desktop.ini 编码**：必须 `encoding='ansi'`，否则 Windows Explorer 无法读取
