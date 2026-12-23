@@ -182,6 +182,32 @@ python3 scripts/theme_assets.py --theme mactahoe --color "#E2574C" --out DIR
 
 ---
 
+## 开源资产源总表与权属合规（2026-12-23 三查留证，小M 指示）
+
+**注册表**: `scripts/icon_sources.yaml`（源/license/copyright/路径模式/拉取方式）。
+**合规章程**（违反即下架）:
+1. 本技能仓库只含原创代码 + 本注册表指针，**不打包任何第三方资产文件**（blob 指纹比对安全）
+2. MIT 源（fluentui-emoji、tabler）: 成品可自由使用；分发时保留上游版权声明
+3. GPL-3.0 源（papirus/mactahoe/whitesur/colloid）: 染色成品**仅限个人桌面使用**；若分发成品须整包 GPL-3.0 并显著署名上游
+4. 上游出处全列于注册表，禁止抹除/篡改版权行
+
+| 源 | license | 风格 | 适合 |
+|----|---------|------|------|
+| fluentui-emoji（微软） | MIT | 3D 立体 emoji（1595 个） | 目录图标首选，色彩饱满 |
+| tabler-icons | MIT | 线性描边 | glyph 层 |
+| MaterialDesign (MDI) | Pictogrammers Free（Apache-2.0 子集） | Material 填充 | glyph 层 |
+| papirus | GPL-3.0 | 扁平 folder 27 色 | 个人使用 |
+| mactahoe / whitesur / colloid | GPL-3.0 | macOS 系拟真 | 个人使用 |
+
+**脚本入口**:
+- 方案 D（folder 主题染色）: `theme_assets.py --theme <名> --color <色>`
+- 方案 E（emoji 3D）: `emoji_assets.py --emoji "<名>" --out x.ico`；`--search <词>` 找名；`--map m.yaml --icons-dir DIR` 批量
+- 多尺寸打包/分层小尺寸优化: `style_presets.py save_ico/svg_to_ico`（手写 PNG-ICO packer，绕 Pillow 12 bug）
+
+**发布边界**: ClawHub/GitHub 公开面仅发布本技能代码与文档；运行时资产拉取属使用行为，权属与许可边界见上表。
+
+---
+
 ## 关键实现细节（通用）
 
 - **desktop.ini 编码**：必须 `encoding='ansi'`，否则 Windows Explorer 无法读取
