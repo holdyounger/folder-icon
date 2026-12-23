@@ -145,7 +145,7 @@ python3 scripts/style_presets.py --style all --glyph insignia --palette ac3 --ou
 8. desktop.ini 写入后必须字节级回读验证（repr/hexdump）——exec 传输层会把 `\a` 等文本双重转义显示成 `\x07`，2026-12-18 曾因此误诊为文件损坏；校验用 scripts/repair_desktop_ini.py（也可当巡检器）
 9. Tabler outline glyph（svg 根带 stroke 属性、path 裸）必须走 stroke 渲染通道（_place vb=24 分支），fill 模式会糊成色块
 
-**随执行趋势巡检**（2026-12-18 小M 指示：不做 cron/automation 常驻任务，每次执行时顺带）：
+**随执行趋势巡检**（2026-12-18 用户指示：不做 cron/automation 常驻任务，每次执行时顺带）：
 读取 scripts/.trend_check（上次巡检日期）→ 超过 30 天则快速巡检一次 GitHub（folder icons 高星仓库：Folder11 / folderify / Papirus 的 release 与预览图）→ 有新风格家族或重大设计变化才更新 style_presets.py 并 bump VERSION、刷新 marker；无变化直接跳过，不为巡检而巡检。
 
 ---
@@ -153,7 +153,7 @@ python3 scripts/style_presets.py --style all --glyph insignia --palette ac3 --ou
 ## 方案 D：主题资产直用（theme_assets.py，2026-12-21 新增，推荐）
 
 > 手绘 SVG 的审美上限远低于成熟主题。方案 D 直接复用头部主题的专业设计资产 + 系统化染色（Papirus 27 色同款机制）。
-> 小M 实测选定：MacTahoe 资产 + 分类色染（2026-12-21 Documents 全套落地）。
+> 实测选定：MacTahoe 资产 + 分类色染（2026-12-21 目录全套落地）。
 
 ```bash
 # 单色
@@ -170,19 +170,19 @@ python3 scripts/theme_assets.py --theme mactahoe --color "#E2574C" --out DIR
 ## 方案 E：Fluent Emoji 3D 直用（2026-12-22 新增，立体风格首选）
 
 > microsoft/fluentui-emoji 官方 3D 渲染 PNG（透明底、1595 个 emoji），色彩饱满有体积感，
-> 直接当目录图标效果好（小M 2026-12-22 指定）。此前调研盲区：只搜 folder icon theme，
+> 直接当目录图标效果好（2026-12-22 用户指定）。此前调研盲区：只搜 folder icon theme，
 > emoji/3D 资产族未入视野——调研关键词要覆盖「emoji 3d assets」这一族。
 
 ```text
 资产结构: assets/<Emoji 名称>/3D/<snake_case>_3d.png（名称平铺，无 Category 层）
 获取方式: 浅克隆 https://github.com/microsoft/fluentui-emoji.git（--filter=blob:none --sparse 后按需 checkout）
-落地: PNG 直接 LANCZOS 缩放出 7 尺寸全 PNG 层 ICO（该格式在小M 环境实测可正常显示）
-映射示例: 游戏→Video game、文档→Books、终端→Keyboard、云盘→Cloud、证书→Shield、AC3→Crossed swords
+落地: PNG 直接 LANCZOS 缩放出 7 尺寸全 PNG 层 ICO（该格式在 Win11 实测环境可正常显示）
+映射示例: 游戏→Video game、文档→Books、终端→Keyboard、云盘→Cloud、证书→Shield、对战游戏→Crossed swords
 ```
 
 ---
 
-## 开源资产源总表与权属合规（2026-12-23 三查留证，小M 指示）
+## 开源资产源总表与权属合规（2026-12-23 三查留证）
 
 **注册表**: `scripts/icon_sources.yaml`（源/license/copyright/路径模式/拉取方式）。
 **合规章程**（违反即下架）:
@@ -212,7 +212,7 @@ python3 scripts/theme_assets.py --theme mactahoe --color "#E2574C" --out DIR
 
 - **desktop.ini 编码**：必须 `encoding='ansi'`，否则 Windows Explorer 无法读取
 - **IconResource 路径**：方案A用相对路径（如 `..\.folder-icons\book-outline.ico`）；方案B直接用 `folder.ico,0`
-- **attrib 命令**：路径含空格时必须加引号（如 `attrib +R "D:\My Games"`）
+- **attrib 命令**：路径含空格时必须加引号（如 `attrib +R "D:\My Folder"`）
 
 ### 文件夹属性设置要点
 

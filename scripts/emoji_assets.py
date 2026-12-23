@@ -11,8 +11,8 @@ emoji_assets.py — Fluent Emoji 3D 资产 → 目录 ico（方案 E，MIT 源�
     python3 emoji_assets.py --search game        # 按名字搜可用 emoji
 
 mapping.yaml 格式:
-    Assassin's Creed III Remaster: Crossed swords
-    My Games: Video game
+    My Action Game: Crossed swords
+    My Game Library: Video game
 """
 import argparse
 import io

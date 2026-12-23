@@ -6,8 +6,8 @@
 # Explorer 解析失败，图标不显示。
 #
 # 用法:
-#   python3 repair_desktop_ini.py "D:\Montarius\Documents"          # 仅报告
-#   python3 repair_desktop_ini.py "D:\Montarius\Documents" --apply  # 修复重写
+#   python3 repair_desktop_ini.py "D:\目标目录"          # 仅报告
+#   python3 repair_desktop_ini.py "D:\目标目录" --apply  # 修复重写
 #
 # 修复策略:
 # 1. 逐字节扫描 desktop.ini，找 IconResource 值中的控制字符（<0x20）
